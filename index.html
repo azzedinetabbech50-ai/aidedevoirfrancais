@@ -1,0 +1,338 @@
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aide au devoir</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f7fb;
+      color: #222;
+    }
+
+    header {
+      background: linear-gradient(90deg, #d71920, #174ea6);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin-bottom: 15px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    nav button {
+      background: white;
+      color: #174ea6;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    nav button:hover {
+      background: #e9eefc;
+    }
+
+    section {
+      display: none;
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    section.active {
+      display: block;
+    }
+
+    .hero {
+      text-align: center;
+    }
+
+    .hero h2 {
+      color: #174ea6;
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      background: #d71920;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background: #b9141a;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 500px;
+      margin: 20px auto;
+    }
+
+    input, textarea, select {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    h2 {
+      color: #174ea6;
+      margin-bottom: 15px;
+    }
+
+    .card-container {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 25px;
+    }
+
+    .card {
+      width: 250px;
+      padding: 25px;
+      background: #f0f4ff;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .card h3 {
+      color: #d71920;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+      background: #174ea6;
+      color: white;
+    }
+
+    @media (max-width: 600px) {
+      section {
+        margin: 15px;
+        padding: 20px;
+      }
+
+      .hero h2 {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>📚 Aide au devoir</h1>
+
+  <nav>
+    <button onclick="showPage('accueil')">Accueil</button>
+    <button onclick="showPage('reservation')">Réservation</button>
+    <button onclick="showPage('inscription')">Inscription</button>
+    <button onclick="showPage('connexion')">Connexion</button>
+    <button onclick="showPage('contact')">Contact</button>
+    <button onclick="showPage('apropos')">Qui sommes-nous ?</button>
+  </nav>
+</header>
+
+<section id="accueil" class="active">
+  <div class="hero">
+    <h2>Bienvenue sur Aide au devoir</h2>
+    <p>
+      Besoin d'aide pour tes devoirs ? Notre service est là pour t'accompagner.
+    </p>
+
+    <button class="btn" onclick="showPage('reservation')">
+      Réserver une séance
+    </button>
+  </div>
+
+  <div class="card-container">
+    <div class="card">
+      <h3>📖 Soutien scolaire</h3>
+      <p>Un accompagnement adapté à tes besoins.</p>
+    </div>
+
+    <div class="card">
+      <h3>✏️ Devoirs</h3>
+      <p>Une aide pour mieux comprendre tes exercices.</p>
+    </div>
+
+    <div class="card">
+      <h3>🎓 Réussite</h3>
+      <p>Travaille efficacement et progresse.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reservation">
+  <h2>📅 Réserver une séance</h2>
+
+  <form onsubmit="reservation(event)">
+    <input type="text" placeholder="Nom et prénom" required>
+
+    <input type="email" placeholder="Adresse e-mail" required>
+
+    <select required>
+      <option value="">Choisir une matière</option>
+      <option>Français</option>
+      <option>Mathématiques</option>
+      <option>Anglais</option>
+      <option>Histoire-Géographie</option>
+      <option>Sciences</option>
+      <option>Autre</option>
+    </select>
+
+    <input type="date" required>
+
+    <input type="time" required>
+
+    <button class="btn" type="submit">
+      Confirmer la réservation
+    </button>
+  </form>
+</section>
+
+<section id="inscription">
+  <h2>📝 Créer un compte</h2>
+
+  <form onsubmit="inscription(event)">
+    <input type="text" placeholder="Prénom" required>
+    <input type="text" placeholder="Nom" required>
+    <input type="email" placeholder="Adresse e-mail" required>
+    <input type="password" placeholder="Mot de passe" required>
+
+    <button class="btn" type="submit">
+      S'inscrire
+    </button>
+  </form>
+</section>
+
+<section id="connexion">
+  <h2>🔐 Connexion</h2>
+
+  <form onsubmit="connexion(event)">
+    <input type="email" placeholder="Adresse e-mail" required>
+    <input type="password" placeholder="Mot de passe" required>
+
+    <button class="btn" type="submit">
+      Se connecter
+    </button>
+  </form>
+</section>
+
+<section id="contact">
+  <h2>📩 Contact</h2>
+
+  <form onsubmit="contact(event)">
+    <input type="text" placeholder="Votre nom" required>
+    <input type="email" placeholder="Votre e-mail" required>
+    <textarea placeholder="Votre message" required></textarea>
+
+    <button class="btn" type="submit">
+      Envoyer
+    </button>
+  </form>
+</section>
+
+<section id="apropos">
+  <h2>ℹ️ Qui sommes-nous ?</h2>
+
+  <p>
+    Aide au devoir est un service destiné à accompagner les élèves
+    dans leurs apprentissages et leurs devoirs.
+  </p>
+
+  <br>
+
+  <p>
+    Notre objectif est de proposer un accompagnement simple,
+    accessible et adapté à chaque élève.
+  </p>
+</section>
+
+<footer>
+  © 2026 Aide au devoir — Tous droits réservés
+</footer>
+
+<script>
+  function showPage(page) {
+    const sections = document.querySelectorAll("section");
+
+    sections.forEach(function(section) {
+      section.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+  function reservation(event) {
+    event.preventDefault();
+    alert("Votre demande de réservation a bien été enregistrée !");
+  }
+
+  function inscription(event) {
+    event.preventDefault();
+    alert("Votre inscription a bien été enregistrée !");
+  }
+
+  function connexion(event) {
+    event.preventDefault();
+    alert("Connexion en cours...");
+  }
+
+  function contact(event) {
+    event.preventDefault();
+    alert("Votre message a bien été envoyé !");
+  }
+</script>
+
+</body>
+</html>
+```
